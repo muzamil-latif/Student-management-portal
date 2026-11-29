@@ -1,12 +1,12 @@
 services:
-
   student-app:
-
     build: .
-
     container_name: student-app
-
     ports:
-      - "8082:8081"
+      - "${HOST_PORT:-8082}:8081"
+    volumes:
+      - student-data:/data
+    restart: unless-stopped
 
-    restart: always
+volumes:
+  student-data:
