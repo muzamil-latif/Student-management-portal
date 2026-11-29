@@ -1,41 +1,29 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Management System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Management Portal{% endblock %}
+{% block content %}
 
-<nav>
-    <a href="/">Dashboard</a>
-    <a href="/students">Students</a>
-    <a href="/about">About</a>
-</nav>
+<h1>Student Management Portal</h1>
 
-<div class="container">
-
-    <h1>Student Management Portal</h1>
-
-    <div class="card">
-        <h2>Total Students</h2>
-        <p>{{ total_students }}</p>
-    </div>
-
-    <form method="POST">
-
-        <input type="text" name="name" placeholder="Student Name" required>
-
-        <input type="email" name="email" placeholder="Email" required>
-
-        <input type="text" name="course" placeholder="Course" required>
-
-        <input type="text" name="semester" placeholder="Semester" required>
-
-        <button type="submit">Add Student</button>
-
-    </form>
-
+<div class="card">
+    <h2>Total Students</h2>
+    <p class="count">{{ total_students }}</p>
 </div>
 
-</body>
-</html>
+<form method="POST">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <h2>Add Student</h2>
+
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <input type="text" name="name" placeholder="Student Name" maxlength="100" required>
+    <input type="email" name="email" placeholder="Email" maxlength="150" required>
+    <input type="text" name="course" placeholder="Course" maxlength="100" required>
+    <input type="text" name="semester" placeholder="Semester" maxlength="20" required>
+
+    <button type="submit">Add Student</button>
+</form>
+
+{% endblock %}
